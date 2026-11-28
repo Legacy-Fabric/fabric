@@ -19,6 +19,8 @@ package net.legacyfabric.fabric.mixin.registry.sync.osl;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.registries.impl.registry.sync.RegistryMappingSource;
 import net.ornithemc.osl.registries.impl.registry.sync.SyncedRegistriesNbtSerializer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -26,6 +28,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import net.minecraft.nbt.NbtCompound;
 
 import net.legacyfabric.fabric.impl.registry.RegistryHelperImplementation;
+
+import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(SyncedRegistriesNbtSerializer.class)
 public class SyncedRegistriesNbtSerializerMixin {
@@ -47,5 +51,15 @@ public class SyncedRegistriesNbtSerializerMixin {
 		}
 
 		original.call(nbt, source);
+	}
+
+	@WrapOperation(method = "deserialize(Lnet/minecraft/nbt/NbtCompound;Lnet/ornithemc/osl/registries/impl/registry/sync/RegistryMappingSource;)V",
+			at = @At(value = "INVOKE", target = "Lnet/ornithemc/osl/core/api/util/NamespacedIdentifiers;parse(Ljava/lang/String;)Lnet/ornithemc/osl/core/api/util/NamespacedIdentifier;"))
+	private static NamespacedIdentifier lf$fixStatusEffectRegistry(String s, Operation<NamespacedIdentifier> original) {
+		if (s.equals("minecraft:status_effect")) {
+			s = "minecraft:mob_effect";
+		}
+
+		return original.call(s);
 	}
 }

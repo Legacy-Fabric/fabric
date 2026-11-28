@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
+import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,8 +34,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.entity.living.effect.StatusEffectInstance;
 import net.minecraft.item.Item;
 import net.minecraft.item.PotionItem;
-
-import net.legacyfabric.fabric.impl.effect.versioned.StatusEffectRegistryImpl;
 
 @Mixin(PotionItem.class)
 public class PotionItemMixin extends Item {
@@ -50,13 +49,13 @@ public class PotionItemMixin extends Item {
 
 	@Inject(method = "<init>", at = @At("RETURN"))
 	private void api$trackPotionItems(CallbackInfo ci) {
-		SyncedRegistries.registerFixer(StatusEffectRegistryImpl.KEY,
+		SyncedRegistries.registerFixer(RegistryKeys.STATUS_EFFECT,
 				NamespacedIdentifiers.from("potion/" + (lf$potionItemCount++) + "/potion_effect_by_metadata_cache"),
 				() -> potionEffectsByMetadataCache.clear());
 	}
 
 	@Inject(method = "<clinit>", at = @At("RETURN"))
 	private static void api$registerStackFixer(CallbackInfo ci) {
-		SyncedRegistries.registerFixer(StatusEffectRegistryImpl.KEY, NamespacedIdentifiers.from("potion/item_stacks"), () -> ITEM_STACKS.clear());
+		SyncedRegistries.registerFixer(RegistryKeys.STATUS_EFFECT, NamespacedIdentifiers.from("potion/item_stacks"), () -> ITEM_STACKS.clear());
 	}
 }

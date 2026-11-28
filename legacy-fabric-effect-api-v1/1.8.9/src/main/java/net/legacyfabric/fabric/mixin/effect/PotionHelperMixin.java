@@ -20,6 +20,7 @@ package net.legacyfabric.fabric.mixin.effect;
 import java.util.Map;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
+import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
 import net.ornithemc.osl.registries.api.registry.sync.IntegerMapMapper;
 import org.spongepowered.asm.mixin.Final;
@@ -30,8 +31,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import net.minecraft.entity.living.effect.PotionHelper;
-
-import net.legacyfabric.fabric.impl.effect.versioned.StatusEffectRegistryImpl;
 
 @Mixin(PotionHelper.class)
 public class PotionHelperMixin {
@@ -49,8 +48,8 @@ public class PotionHelperMixin {
 
 	@Inject(method = "<clinit>", at = @At("RETURN"))
 	private static void lf$registerRemappers(CallbackInfo ci) {
-		SyncedRegistries.registerMapper(StatusEffectRegistryImpl.KEY, NamespacedIdentifiers.from("potion/duration_recipes"), IntegerMapMapper.of(DURATION_RECIPES));
-		SyncedRegistries.registerMapper(StatusEffectRegistryImpl.KEY, NamespacedIdentifiers.from("potion/amplifier_recipes"), IntegerMapMapper.of(AMPLIFIER_RECIPES));
-		SyncedRegistries.registerMapper(StatusEffectRegistryImpl.KEY, NamespacedIdentifiers.from("potion/color_cache"), IntegerMapMapper.of(COLOR_CACHE));
+		SyncedRegistries.registerMapper(RegistryKeys.STATUS_EFFECT, NamespacedIdentifiers.from("potion/duration_recipes"), IntegerMapMapper.of(DURATION_RECIPES));
+		SyncedRegistries.registerMapper(RegistryKeys.STATUS_EFFECT, NamespacedIdentifiers.from("potion/amplifier_recipes"), IntegerMapMapper.of(AMPLIFIER_RECIPES));
+		SyncedRegistries.registerMapper(RegistryKeys.STATUS_EFFECT, NamespacedIdentifiers.from("potion/color_cache"), IntegerMapMapper.of(COLOR_CACHE));
 	}
 }

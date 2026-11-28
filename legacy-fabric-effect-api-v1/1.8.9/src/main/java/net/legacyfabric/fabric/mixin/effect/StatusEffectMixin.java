@@ -17,87 +17,12 @@
 
 package net.legacyfabric.fabric.mixin.effect;
 
-import java.util.Objects;
-
-import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
-import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
-import net.ornithemc.osl.core.impl.util.Util;
-import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
-import net.ornithemc.osl.registries.api.registry.sync.ArrayMapper;
-import net.ornithemc.osl.registries.api.registry.sync.DynamicArray;
-import org.objectweb.asm.Opcodes;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Mutable;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.entity.living.effect.StatusEffect;
-import net.minecraft.resource.Identifier;
 
 import net.legacyfabric.fabric.api.effect.StatusEffectExtension;
-import net.legacyfabric.fabric.impl.effect.versioned.StatusEffectRegistryImpl;
 
 @Mixin(StatusEffect.class)
 public class StatusEffectMixin implements StatusEffectExtension {
-	@Mutable
-	@Shadow
-	@Final
-	public static StatusEffect[] BY_ID;
-
-	@Shadow
-	private String key;
-
-	@Inject(method = "<clinit>", at = @At("HEAD"))
-	private static void lf$unlockRegistry(CallbackInfo ci) {
-		StatusEffectRegistryImpl.unlock();
-	}
-
-	@Inject(method = "<clinit>", at = @At("RETURN"))
-	private static void api$registerRegistry(CallbackInfo ci) {
-		StatusEffectRegistryImpl.registerEffects();
-		SyncedRegistries.registerMapper(StatusEffectRegistryImpl.KEY, NamespacedIdentifiers.from("status_effect/by_id"), ArrayMapper.of(() -> BY_ID, a -> BY_ID = a));
-	}
-
-	@ModifyVariable(method = "<init>", argsOnly = true, ordinal = 0, at = @At("HEAD"))
-	private static int lf$autoIdAssignment(int id) {
-		if (id == REGISTRY_AUTO_ASSIGN_ID) {
-			id = DynamicArray.length(BY_ID);
-		}
-
-		return id;
-	}
-
-	@Inject(method = "<init>", at = @At(
-			value = "FIELD",
-			target = "Lnet/minecraft/entity/living/effect/StatusEffect;BY_ID:[Lnet/minecraft/entity/living/effect/StatusEffect;",
-			opcode = Opcodes.GETSTATIC,
-			args = "array=set"))
-	private void lf$growArray(int id, Identifier key, boolean harmful, int potionColor, CallbackInfo ci) {
-		int capacity = id + 1;
-
-		BY_ID = DynamicArray.grow(BY_ID, capacity);
-	}
-
-	@Inject(
-			method = "getTranslationKey",
-			at = @At(
-					value = "HEAD"
-			)
-	)
-	private void osl$blocks$autoAssignTranslationKey(CallbackInfoReturnable<String> cir) {
-		if (this.key == null || Objects.equals(this.key, "")) {
-			NamespacedIdentifier identifier = StatusEffectRegistryImpl.getIdentifier((StatusEffect) (Object) this);
-
-			if (identifier == null) {
-				this.key = "potion.unknown";
-			} else {
-				this.key = Util.makeTranslationKey("potion", identifier);
-			}
-		}
-	}
 }
