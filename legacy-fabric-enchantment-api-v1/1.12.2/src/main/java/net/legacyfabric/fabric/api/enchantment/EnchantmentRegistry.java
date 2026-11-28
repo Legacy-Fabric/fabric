@@ -21,53 +21,68 @@ import java.util.Set;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.registries.api.registry.Registry;
+import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.ResourceKey;
 
 import net.minecraft.enchantment.Enchantment;
 
-import net.legacyfabric.fabric.impl.enchantment.versioned.EnchantmentRegistryImpl;
-
+/**
+ * @deprecated Use {@link net.ornithemc.osl.enchantments.api.EnchantmentRegistry} instead.
+ */
+@Deprecated
 public final class EnchantmentRegistry {
-	public static final ResourceKey<Registry<Enchantment>> KEY = EnchantmentRegistryImpl.KEY;
-	public static final Registry<Enchantment> REGISTRY = EnchantmentRegistryImpl.REGISTRY;
+	@Deprecated
+	public static final ResourceKey<Registry<Enchantment>> KEY = RegistryKeys.ENCHANTMENT;
+	@Deprecated
+	public static final Registry<Enchantment> REGISTRY = net.ornithemc.osl.enchantments.api.EnchantmentRegistry.REGISTRY;
 
+	@Deprecated
 	public static int getId(Enchantment enchantment) {
-		return EnchantmentRegistryImpl.getId(enchantment);
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.getId(enchantment);
 	}
 
+	@Deprecated
 	public static NamespacedIdentifier getIdentifier(Enchantment enchantment) {
-		return EnchantmentRegistryImpl.getIdentifier(enchantment);
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.getIdentifier(enchantment);
 	}
 
+	@Deprecated
 	public static ResourceKey<Enchantment> getKey(Enchantment enchantment) {
-		return EnchantmentRegistryImpl.getKey(enchantment);
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.getKey(enchantment);
 	}
 
+	@Deprecated
 	public static Enchantment getEnchantment(int id) {
-		return EnchantmentRegistryImpl.getEnchantment(id);
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.getEnchantment(id);
 	}
 
+	@Deprecated
 	public static Enchantment getEnchantment(NamespacedIdentifier identifier) {
-		return EnchantmentRegistryImpl.getEnchantment(identifier);
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.getEnchantment(identifier);
 	}
 
+	@Deprecated
 	public static Enchantment getEnchantment(ResourceKey<Enchantment> key) {
-		return EnchantmentRegistryImpl.getEnchantment(key);
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.getEnchantment(key);
 	}
 
+	@Deprecated
 	public static Set<NamespacedIdentifier> identifierSet() {
-		return EnchantmentRegistryImpl.identifierSet();
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.identifierSet();
 	}
 
+	@Deprecated
 	public static Set<ResourceKey<Enchantment>> keySet() {
-		return EnchantmentRegistryImpl.keySet();
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.keySet();
 	}
 
-	public static <T extends Enchantment> T register(NamespacedIdentifier identifier, T type) {
-		return EnchantmentRegistryImpl.register(identifier, type);
+	@Deprecated
+	public static <T extends Enchantment> T register(NamespacedIdentifier identifier, T enchantment) {
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.register(identifier, enchantment);
 	}
 
-	public static <T extends Enchantment> T register(ResourceKey<Enchantment> key, T type) {
-		return EnchantmentRegistryImpl.register(key, type);
+	@Deprecated
+	public static <T extends Enchantment> T register(ResourceKey<Enchantment> key, T enchantment) {
+		return net.ornithemc.osl.enchantments.api.EnchantmentRegistry.register(key, enchantment);
 	}
 }

@@ -21,9 +21,16 @@ import net.ornithemc.osl.registries.api.registry.Registry;
 
 import net.minecraft.enchantment.Enchantment;
 
-import net.legacyfabric.fabric.impl.enchantment.versioned.EnchantmentRegistryImpl;
-
-public interface EnchantmentExtension {
-	Registry<Enchantment> ENCHANTMENT_REGISTRY = EnchantmentRegistryImpl.REGISTRY;
-	int REGISTRY_AUTO_ASSIGN_ID = -172;
+@Deprecated
+public interface EnchantmentExtension extends net.ornithemc.osl.enchantments.api.enchantment.EnchantmentExtension {
+	/**
+	 * @deprecated Use {@link net.ornithemc.osl.enchantments.api.enchantment.EnchantmentExtension#REGISTRY} instead.
+	 */
+	@Deprecated
+	Registry<Enchantment> ENCHANTMENT_REGISTRY = REGISTRY;
+	/**
+	 * @deprecated Use {@link net.ornithemc.osl.enchantments.api.enchantment.EnchantmentExtension#AUTO_ASSIGN_ID} instead.
+	 */
+	@Deprecated
+	int REGISTRY_AUTO_ASSIGN_ID = AUTO_ASSIGN_ID;
 }

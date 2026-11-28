@@ -1,3 +1,0 @@
-classTweaker v1 named
-mutable field net/minecraft/enchantment/Enchantment id I
-transitive-inject-interface net/minecraft/enchantment/Enchantment net/legacyfabric/fabric/api/enchantment/EnchantmentExtension

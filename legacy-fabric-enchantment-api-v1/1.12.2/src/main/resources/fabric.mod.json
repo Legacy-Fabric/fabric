@@ -21,9 +21,6 @@
   },
   "description": "Enchantment utils",
   "entrypoints": {
-    "init": [
-      "net.legacyfabric.fabric.impl.enchantment.versioned.EnchantmentRegistryImpl::init"
-    ]
   },
   "mixins": [
     "legacy-fabric-enchantment-api-v1.mixins.json"

@@ -17,87 +17,12 @@
 
 package net.legacyfabric.fabric.mixin.enchantment;
 
-import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
-import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
-import net.ornithemc.osl.core.impl.util.Util;
-import net.ornithemc.osl.registries.api.registry.SyncedRegistries;
-import net.ornithemc.osl.registries.api.registry.sync.ArrayMapper;
-import net.ornithemc.osl.registries.api.registry.sync.DynamicArray;
-import org.objectweb.asm.Opcodes;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Mutable;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.enchantment.Enchantment;
-import net.minecraft.enchantment.EnchantmentCategory;
-import net.minecraft.resource.Identifier;
 
 import net.legacyfabric.fabric.api.enchantment.EnchantmentExtension;
-import net.legacyfabric.fabric.impl.enchantment.versioned.EnchantmentRegistryImpl;
 
 @Mixin(Enchantment.class)
 public class EnchantmentMixin implements EnchantmentExtension {
-	@Shadow
-	protected String key;
-
-	@Mutable
-	@Shadow
-	@Final
-	public static Enchantment[] BY_ID;
-
-	@Inject(method = "<clinit>", at = @At("HEAD"))
-	private static void lf$unlockRegistry(CallbackInfo ci) {
-		EnchantmentRegistryImpl.unlock();
-	}
-
-	@Inject(method = "<clinit>", at = @At(value = "INVOKE", target = "Lcom/google/common/collect/Lists;newArrayList()Ljava/util/ArrayList;", remap = false))
-	private static void api$registerRegistry(CallbackInfo ci) {
-		EnchantmentRegistryImpl.registerEnchantments();
-
-		SyncedRegistries.registerMapper(EnchantmentRegistryImpl.KEY, NamespacedIdentifiers.from("enchantment/by_id"), ArrayMapper.of(() -> BY_ID, a -> BY_ID = a));
-	}
-
-	@Inject(
-			method = "getTranslationKey",
-			at = @At(
-					value = "HEAD"
-			)
-	)
-	private void osl$blocks$autoAssignTranslationKey(CallbackInfoReturnable<String> cir) {
-		if (this.key == null) {
-			NamespacedIdentifier identifier = EnchantmentRegistryImpl.getIdentifier((Enchantment) (Object) this);
-
-			if (identifier == null) {
-				this.key = "unknown";
-			} else {
-				this.key = Util.makeTranslationKey(identifier);
-			}
-		}
-	}
-
-	@ModifyVariable(method = "<init>", argsOnly = true, ordinal = 0, at = @At("HEAD"))
-	private static int lf$autoIdAssignment(int id) {
-		if (id == REGISTRY_AUTO_ASSIGN_ID) {
-			id = DynamicArray.length(BY_ID);
-		}
-
-		return id;
-	}
-
-	@Inject(method = "<init>", at = @At(
-			value = "FIELD",
-			target = "Lnet/minecraft/enchantment/Enchantment;BY_ID:[Lnet/minecraft/enchantment/Enchantment;",
-			opcode = Opcodes.GETSTATIC,
-			args = "array=set"))
-	private void lf$growArray(int id, Identifier key, int type, EnchantmentCategory category, CallbackInfo ci) {
-		int capacity = id + 1;
-
-		BY_ID = DynamicArray.grow(BY_ID, capacity);
-	}
 }
