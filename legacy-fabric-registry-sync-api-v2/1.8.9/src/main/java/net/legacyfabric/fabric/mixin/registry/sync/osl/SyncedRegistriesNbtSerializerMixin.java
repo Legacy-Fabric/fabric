@@ -24,12 +24,11 @@ import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.registries.impl.registry.sync.RegistryMappingSource;
 import net.ornithemc.osl.registries.impl.registry.sync.SyncedRegistriesNbtSerializer;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 
 import net.minecraft.nbt.NbtCompound;
 
 import net.legacyfabric.fabric.impl.registry.RegistryHelperImplementation;
-
-import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(SyncedRegistriesNbtSerializer.class)
 public class SyncedRegistriesNbtSerializerMixin {
