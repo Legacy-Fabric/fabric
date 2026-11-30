@@ -22,11 +22,6 @@ import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicReference;
 
-import net.legacyfabric.fabric.api.effect.PotionHelper;
-
-import net.minecraft.enchantment.Enchantment;
-import net.minecraft.entity.living.effect.StatusEffect;
-
 import net.ornithemc.osl.biomes.api.BiomeEvents;
 import net.ornithemc.osl.biomes.api.BiomeRegistry;
 import net.ornithemc.osl.blockentities.api.BlockEntityEvents;
@@ -49,9 +44,13 @@ import net.ornithemc.osl.items.api.ItemRegistry;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.entity.living.effect.StatusEffect;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.CreativeModeTab;
 import net.minecraft.item.Item;
+
+import net.legacyfabric.fabric.api.effect.PotionHelper;
 
 public class RegistryTest implements ModInitializer {
 	public static StatusEffect EFFECT;

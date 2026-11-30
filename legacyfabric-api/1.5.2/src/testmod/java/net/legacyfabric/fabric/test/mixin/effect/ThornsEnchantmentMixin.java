@@ -19,9 +19,6 @@ package net.legacyfabric.fabric.test.mixin.effect;
 
 import java.util.Random;
 
-import net.minecraft.entity.mob.MobEntity;
-import net.minecraft.entity.mob.effect.StatusEffectInstance;
-
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -30,6 +27,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.enchantment.ThornsEnchantment;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.effect.StatusEffectInstance;
 
 import net.legacyfabric.fabric.test.registry.RegistryTest;
 
