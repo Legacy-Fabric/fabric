@@ -17,15 +17,12 @@
 
 package net.legacyfabric.fabric.test.registry;
 
-import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
-
 import net.minecraft.entity.living.LivingEntity;
 import net.minecraft.entity.living.effect.StatusEffect;
-import net.minecraft.resource.Identifier;
 
 public class TestStatusEffect extends StatusEffect {
-	public TestStatusEffect(NamespacedIdentifier identifier, boolean bl, int j) {
-		super(REGISTRY_AUTO_ASSIGN_ID, new Identifier(identifier.toString()), bl, j);
+	public TestStatusEffect(boolean bl, int j) {
+		super(REGISTRY_AUTO_ASSIGN_ID, PLACEHOLDER_NAMESPACED_ID, bl, j);
 	}
 
 	@Override
