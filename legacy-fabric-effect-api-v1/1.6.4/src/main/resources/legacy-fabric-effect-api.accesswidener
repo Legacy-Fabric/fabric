@@ -1,0 +1,5 @@
+classTweaker v1 named
+
+transitive-accessible	method	net/minecraft/entity/living/effect/StatusEffect	<init>	(IZI)V
+transitive-accessible	method	net/minecraft/entity/living/effect/StatusEffect	setIcon	(II)Lnet/minecraft/entity/living/effect/StatusEffect;
+transitive-accessible	method	net/minecraft/entity/living/effect/StatusEffect	setDurationMultiplier	(D)Lnet/minecraft/entity/living/effect/StatusEffect;

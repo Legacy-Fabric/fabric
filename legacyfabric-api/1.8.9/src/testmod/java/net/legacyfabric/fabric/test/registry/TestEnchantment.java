@@ -17,18 +17,15 @@
 
 package net.legacyfabric.fabric.test.registry;
 
-import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
-
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentCategory;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.living.LivingEntity;
 import net.minecraft.entity.living.effect.StatusEffectInstance;
-import net.minecraft.resource.Identifier;
 
 public class TestEnchantment extends Enchantment {
-	protected TestEnchantment(NamespacedIdentifier identifier) {
-		super(REGISTRY_AUTO_ASSIGN_ID, new Identifier(identifier.toString()), 2, EnchantmentCategory.ARMOR_FEET);
+	protected TestEnchantment() {
+		super(REGISTRY_AUTO_ASSIGN_ID, PLACEHOLDER_NAMESPACED_ID, 2, EnchantmentCategory.ARMOR_FEET);
 	}
 
 	@Override

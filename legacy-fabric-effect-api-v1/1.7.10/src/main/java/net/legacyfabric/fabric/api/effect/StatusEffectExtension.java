@@ -21,9 +21,16 @@ import net.ornithemc.osl.registries.api.registry.Registry;
 
 import net.minecraft.entity.living.effect.StatusEffect;
 
-import net.legacyfabric.fabric.impl.effect.versioned.StatusEffectRegistryImpl;
-
-public interface StatusEffectExtension {
-	Registry<StatusEffect> STATUS_EFFECT_REGISTRY = StatusEffectRegistryImpl.REGISTRY;
-	int REGISTRY_AUTO_ASSIGN_ID = -172;
+@Deprecated
+public interface StatusEffectExtension extends net.ornithemc.osl.effects.api.effect.StatusEffectExtension {
+	/**
+	 * @deprecated Use {@link net.ornithemc.osl.effects.api.effect.StatusEffectExtension#REGISTRY} instead.
+	 */
+	@Deprecated
+	Registry<StatusEffect> STATUS_EFFECT_REGISTRY = REGISTRY;
+	/**
+	 * @deprecated Use {@link net.ornithemc.osl.effects.api.effect.StatusEffectExtension#AUTO_ASSIGN_ID} instead.
+	 */
+	@Deprecated
+	int REGISTRY_AUTO_ASSIGN_ID = AUTO_ASSIGN_ID;
 }

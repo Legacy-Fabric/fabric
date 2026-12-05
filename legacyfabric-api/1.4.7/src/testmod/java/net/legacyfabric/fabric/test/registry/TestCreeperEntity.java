@@ -35,11 +35,11 @@ public class TestCreeperEntity extends CreeperEntity {
 
 	@Override
 	public void tick() {
-		//		if (this.isAlive()) {
-		//			if (this.hasStatusEffect(EFFECT)) {
-		//				this.setIgnited();
-		//			}
-		//		}
+		if (this.isAlive()) {
+			if (this.hasStatusEffect(RegistryTest.EFFECT)) {
+				this.setFuseDirection(1);
+			}
+		}
 
 		super.tick();
 	}

@@ -31,45 +31,57 @@ import net.minecraft.world.biome.Biome;
  */
 @Deprecated
 public final class BiomeRegistry {
+	@Deprecated
 	public static final ResourceKey<Registry<Biome>> KEY = RegistryKeys.BIOME;
+	@Deprecated
 	public static final Registry<Biome> REGISTRY = Biome.REGISTRY;
 
+	@Deprecated
 	public static int getId(Biome biome) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.getId(biome);
 	}
 
+	@Deprecated
 	public static NamespacedIdentifier getIdentifier(Biome biome) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.getIdentifier(biome);
 	}
 
+	@Deprecated
 	public static ResourceKey<Biome> getKey(Biome biome) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.getKey(biome);
 	}
 
+	@Deprecated
 	public static Biome getBiome(int id) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.getBiome(id);
 	}
 
+	@Deprecated
 	public static Biome getBiome(NamespacedIdentifier identifier) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.getBiome(identifier);
 	}
 
+	@Deprecated
 	public static Biome getBiome(ResourceKey<Biome> key) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.getBiome(key);
 	}
 
+	@Deprecated
 	public static Set<NamespacedIdentifier> identifierSet() {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.identifierSet();
 	}
 
+	@Deprecated
 	public static Set<ResourceKey<Biome>> keySet() {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.keySet();
 	}
 
+	@Deprecated
 	public static <T extends Biome> T register(NamespacedIdentifier identifier, T type) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.register(identifier, type);
 	}
 
+	@Deprecated
 	public static <T extends Biome> T register(ResourceKey<Biome> key, T type) {
 		return net.ornithemc.osl.biomes.api.BiomeRegistry.register(key, type);
 	}

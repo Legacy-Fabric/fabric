@@ -21,53 +21,68 @@ import java.util.Set;
 
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.registries.api.registry.Registry;
+import net.ornithemc.osl.registries.api.registry.RegistryKeys;
 import net.ornithemc.osl.registries.api.registry.ResourceKey;
 
 import net.minecraft.entity.living.effect.StatusEffect;
 
-import net.legacyfabric.fabric.impl.effect.versioned.StatusEffectRegistryImpl;
-
+/**
+ * @deprecated Use {@link net.ornithemc.osl.effects.api.StatusEffectRegistry} instead.
+ */
+@Deprecated
 public final class StatusEffectRegistry {
-	public static final ResourceKey<Registry<StatusEffect>> KEY = StatusEffectRegistryImpl.KEY;
-	public static final Registry<StatusEffect> REGISTRY = StatusEffectRegistryImpl.REGISTRY;
+	@Deprecated
+	public static final ResourceKey<Registry<StatusEffect>> KEY = RegistryKeys.STATUS_EFFECT;
+	@Deprecated
+	public static final Registry<StatusEffect> REGISTRY = net.ornithemc.osl.effects.api.StatusEffectRegistry.REGISTRY;
 
+	@Deprecated
 	public static int getId(StatusEffect effect) {
-		return StatusEffectRegistryImpl.getId(effect);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.getId(effect);
 	}
 
+	@Deprecated
 	public static NamespacedIdentifier getIdentifier(StatusEffect effect) {
-		return StatusEffectRegistryImpl.getIdentifier(effect);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.getIdentifier(effect);
 	}
 
+	@Deprecated
 	public static ResourceKey<StatusEffect> getKey(StatusEffect effect) {
-		return StatusEffectRegistryImpl.getKey(effect);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.getKey(effect);
 	}
 
+	@Deprecated
 	public static StatusEffect getStatusEffect(int id) {
-		return StatusEffectRegistryImpl.getEffect(id);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.getStatusEffect(id);
 	}
 
+	@Deprecated
 	public static StatusEffect getStatusEffect(NamespacedIdentifier identifier) {
-		return StatusEffectRegistryImpl.getEffect(identifier);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.getStatusEffect(identifier);
 	}
 
+	@Deprecated
 	public static StatusEffect getStatusEffect(ResourceKey<StatusEffect> key) {
-		return StatusEffectRegistryImpl.getEffect(key);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.getStatusEffect(key);
 	}
 
+	@Deprecated
 	public static Set<NamespacedIdentifier> identifierSet() {
-		return StatusEffectRegistryImpl.identifierSet();
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.identifierSet();
 	}
 
+	@Deprecated
 	public static Set<ResourceKey<StatusEffect>> keySet() {
-		return StatusEffectRegistryImpl.keySet();
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.keySet();
 	}
 
+	@Deprecated
 	public static <T extends StatusEffect> T register(NamespacedIdentifier identifier, T effect) {
-		return StatusEffectRegistryImpl.register(identifier, effect);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.register(identifier, effect);
 	}
 
+	@Deprecated
 	public static <T extends StatusEffect> T register(ResourceKey<StatusEffect> key, T effect) {
-		return StatusEffectRegistryImpl.register(key, effect);
+		return net.ornithemc.osl.effects.api.StatusEffectRegistry.register(key, effect);
 	}
 }

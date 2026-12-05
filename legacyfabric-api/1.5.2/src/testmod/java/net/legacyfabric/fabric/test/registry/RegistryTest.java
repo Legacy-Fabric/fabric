@@ -31,6 +31,10 @@ import net.ornithemc.osl.blocks.api.BlockEvents;
 import net.ornithemc.osl.blocks.api.BlockRegistry;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifier;
 import net.ornithemc.osl.core.api.util.NamespacedIdentifiers;
+import net.ornithemc.osl.effects.api.StatusEffectEvents;
+import net.ornithemc.osl.effects.api.StatusEffectRegistry;
+import net.ornithemc.osl.enchantments.api.EnchantmentEvents;
+import net.ornithemc.osl.enchantments.api.EnchantmentRegistry;
 import net.ornithemc.osl.entities.api.EntityEvents;
 import net.ornithemc.osl.entities.api.EntityTypeRegistry;
 import net.ornithemc.osl.entities.api.entity.EntityType;
@@ -40,17 +44,26 @@ import net.ornithemc.osl.items.api.ItemRegistry;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.entity.living.effect.StatusEffect;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.CreativeModeTab;
 import net.minecraft.item.Item;
 
+import net.legacyfabric.fabric.api.effect.PotionHelper;
+
 public class RegistryTest implements ModInitializer {
+	public static StatusEffect EFFECT;
+	public static Enchantment ENCHANTMENT;
+
 	@Override
 	public void init() {
 		ItemEvents.REGISTER_ITEMS.register(this::registerItems);
 		this.registerBlocks();
 		this.registerBlockEntities();
+		this.registerEffectsAndPotions();
 		EntityEvents.REGISTER_ENTITY_TYPES.register(this::registerEntities);
+		EnchantmentEvents.REGISTER_ENCHANTMENTS.register(this::registerEnchantments);
 		BiomeEvents.REGISTER_BIOMES.register(this::registerBiomes);
 	}
 
@@ -101,11 +114,26 @@ public class RegistryTest implements ModInitializer {
 		});
 	}
 
+	private void registerEffectsAndPotions() {
+		StatusEffectEvents.REGISTER_STATUS_EFFECTS.register(() -> {
+			NamespacedIdentifier effectIdentifier = NamespacedIdentifiers.from("legacy-fabric-api", "test_effect");
+			EFFECT = new TestStatusEffect(false, 1234567).setIcon(3, 1).setDurationMultiplier(0.25);
+			StatusEffectRegistry.register(effectIdentifier, EFFECT);
+			PotionHelper.registerDurationRecipe(EFFECT, "!0 & !1 & !2 & !3 & 1+6");
+			PotionHelper.registerAmplifierRecipe(EFFECT, "5");
+		});
+	}
+
 	private void registerEntities() {
 		NamespacedIdentifier creeperId = NamespacedIdentifiers.from("legacy-fabric-api", "test_entity");
 		EntityTypeRegistry.registerSpawnEgg(
 				EntityTypeRegistry.register(67, creeperId, EntityType.Builder.of(TestCreeperEntity.class, TestCreeperEntity::new)),
 				12222, 563933);
+	}
+
+	private void registerEnchantments() {
+		NamespacedIdentifier enchantmentId = NamespacedIdentifiers.from("legacy-fabric-api", "test_enchantment");
+		ENCHANTMENT = EnchantmentRegistry.register(enchantmentId, new TestEnchantment());
 	}
 
 	private void registerBiomes() {

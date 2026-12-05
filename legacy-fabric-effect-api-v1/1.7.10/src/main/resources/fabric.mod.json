@@ -22,7 +22,6 @@
   "description": "Effect and Potion utils",
   "entrypoints": {
     "init": [
-      "net.legacyfabric.fabric.impl.effect.versioned.StatusEffectRegistryImpl::init"
     ]
   },
   "accessWidener": "legacy-fabric-effect-api.accesswidener",

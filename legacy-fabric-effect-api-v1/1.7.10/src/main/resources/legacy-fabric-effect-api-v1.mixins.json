@@ -7,8 +7,6 @@
   },
   "mixins": [
     "PotionHelperAccessor",
-    "PotionHelperMixin",
-    "PotionItemMixin",
     "StatusEffectMixin"
   ],
   "client": [

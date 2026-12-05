@@ -121,7 +121,7 @@ public class RegistryTest implements ModInitializer {
 	private void registerEffectsAndPotions() {
 		StatusEffectEvents.REGISTER_EFFECTS.register(() -> {
 			NamespacedIdentifier effectIdentifier = NamespacedIdentifiers.from("legacy-fabric-api", "test_effect");
-			EFFECT = new TestStatusEffect(effectIdentifier, false, 1234567).setIcon(3, 1).setDurationMultiplier(0.25);
+			EFFECT = new TestStatusEffect(false, 1234567).setIcon(3, 1).setDurationMultiplier(0.25);
 			StatusEffectRegistry.register(effectIdentifier, EFFECT);
 			PotionHelper.registerDurationRecipe(EFFECT, "!0 & !1 & !2 & !3 & 1+6");
 			PotionHelper.registerAmplifierRecipe(EFFECT, "5");
@@ -136,7 +136,7 @@ public class RegistryTest implements ModInitializer {
 
 	private void registerEnchantments() {
 		NamespacedIdentifier enchantmentId = NamespacedIdentifiers.from("legacy-fabric-api", "test_enchantment");
-		EnchantmentRegistry.register(enchantmentId, new TestEnchantment(enchantmentId));
+		EnchantmentRegistry.register(enchantmentId, new TestEnchantment());
 	}
 
 	private void registerBiomes() {

@@ -52,6 +52,9 @@
     "minecraft": "${minecraft_version}",
     "fabricloader": "${loader_version}"
   },
+  "mixins": [
+    "test-mod.mixins.json"
+  ],
   "custom": {
     "modmenu": {
       "badges": [ "library" ]
