@@ -17,7 +17,6 @@
 
 package net.legacyfabric.fabric.test.registry;
 
-
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentCategory;
 import net.minecraft.entity.Entity;
